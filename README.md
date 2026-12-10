@@ -7,6 +7,18 @@
 ### Демо
 [crutoboy.ru/tools/genmap/](https://crutoboy.ru/tools/genmap/)
 
+## Скриншоты
+
+<details>
+<summary>Нажмите, чтобы развернуть</summary>
+
+![скриншот 1](./images/preview1.webp)
+![скриншот 2](./images/preview2.webp)
+![скриншот 3](./images/preview3.webp)
+![скриншот 4](./images/preview4.webp)
+
+</details>
+
 ### Возможности
 
 - Генерация `map.txt` по параметрам, полностью совместимым с оригинальным `genmap.py`
