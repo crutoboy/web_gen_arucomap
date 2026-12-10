@@ -1,43 +1,45 @@
+[Русский](./README.ru.md)
+
 # web_gen_arucomap
 
-Веб-реализация инструмента `genmap.py` из прошивки **[Clover](https://github.com/CopterExpress/clover)** (CopterExpress).
+Web implementation of the `genmap.py` tool from the **[Clover](https://github.com/CopterExpress/clover)** firmware (CopterExpress).
 
-Позволяет быстро генерировать карту ArUco-маркеров (`map.txt`) для системы навигации по маркерам в ROS (Clover / aruco_pose) **прямо в браузере** — без установки ROS, Python и дополнительных пакетов.
+Allows you to quickly generate an ArUco marker map (`map.txt`) for the marker-based navigation system in ROS (Clover / aruco_pose) **directly in the browser** — without installing ROS, Python, or any additional packages.
 
-### Демо
+### Demo
 [crutoboy.ru/tools/genmap/](https://crutoboy.ru/tools/genmap/)
 
-### Скриншоты
+### Screenshots
 
 <details>
-<summary>Нажмите, чтобы развернуть</summary>
+<summary>Click to expand</summary>
 
-![скриншот 1](./images/preview1.webp)
-![скриншот 2](./images/preview2.webp)
-![скриншот 3](./images/preview3.webp)
-![скриншот 4](./images/preview4.webp)
+![screenshot 1](./images/preview1.webp)
+![screenshot 2](./images/preview2.webp)
+![screenshot 3](./images/preview3.webp)
+![screenshot 4](./images/preview4.webp)
 
 </details>
 
-### Возможности
+### Features
 
-- Генерация `map.txt` по параметрам, полностью совместимым с оригинальным `genmap.py`
-- Предпросмотр карты в реальном времени
-- Тёмная тема
-- Интернационализация
-- Экспорт карты меток в векторном (svg) или растровом (png) формате
+- Generation of `map.txt` with parameters fully compatible with the original `genmap.py`
+- Real-time map preview
+- Dark theme
+- Internationalization
+- Export of the marker map in vector (SVG) or raster (PNG) format
 
-### Использование в Clover
+### Usage in Clover
 
-Скопируйте полученный `map.txt` в папку:
+Copy the generated `map.txt` to the folder:
 
 ```bash
 ~/catkin_ws/src/clover/aruco_pose/map/map.txt
 ```
 
-И укажите его в `aruco.launch` (подробнее в [документации Clover](https://klever-doc.tech/ROS1/ru/auto_setup.html)).
+And specify it in `aruco.launch` (see the [Clover documentation](https://klever-doc.tech/ROS1/ru/auto_setup.html) for more details).
 
-### Установка и запуск (для разработки)
+### Installation and Running (for development)
 
 ```bash
 git clone https://github.com/crutoboy/web_gen_arucomap.git
@@ -46,43 +48,43 @@ npm install
 npm run dev
 ```
 
-Для сборки:
+For building:
 
 ```bash
 npm run build
 ```
 
-Готовые файлы окажутся в папке `dist/`.
+The built files will be placed in the `dist/` folder.
 
-### WASM-плагин (предпросмотр карты)
+### WASM Plugin (map preview)
 
-Визуализация карты реализована через WebAssembly-модуль из отдельного репозитория:
+Map visualization is implemented via a WebAssembly module from a separate repository:
 
 **[web_gen_arucomap_wasm_plugin](https://github.com/crutoboy/web_gen_arucomap_wasm_plugin)**
 
-Модуль написан на C++ (OpenCV + ArUco) и компилируется в WASM.  
-Скомпилированные файлы (`main.js` + `main.wasm`) лежат в папке:
+The module is written in C++ (OpenCV + ArUco) and compiled to WASM.  
+The compiled files (`main.js` + `main.wasm`) are located in the folder:
 
 ```
 public/wasm/
 ```
 
-Основное приложение загружает их и использует для отрисовки предпросмотра карты в реальном времени.
+The main application loads them and uses them to render the real-time map preview.
 
-> Если вы хотите обновить WASM-модуль — соберите его в репозитории плагина и замените файлы в `public/wasm/`.
+> If you want to update the WASM module — build it in the plugin repository and replace the files in `public/wasm/`.
 
-### Технологии
+### Technologies
 
 - **Frontend**: HTML + JavaScript (Vite) + Bootstrap 5
-- **Визуализация карты**: WebAssembly (C++ / OpenCV / ArUco)
-- Без серверной части
+- **Map visualization**: WebAssembly (C++ / OpenCV / ArUco)
+- No backend
 
-### Лицензия
+### License
 
-[MIT](LICENSE) (как и оригинальный Clover).
+[MIT](LICENSE) (same as the original Clover).
 
 ---
 
-**Автор:** [crutoboy](https://github.com/crutoboy)  
-**Зеркало:** https://git.crutoboy.ru/crutoboy/web_gen_arucomap  
-**Оригинальный проект:** [CopterExpress/clover](https://github.com/CopterExpress/clover)
+**Author:** [crutoboy](https://github.com/crutoboy)  
+**Mirror:** https://git.crutoboy.ru/crutoboy/web_gen_arucomap  
+**Original project:** [CopterExpress/clover](https://github.com/CopterExpress/clover)
