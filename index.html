@@ -202,9 +202,18 @@
             <button id="generate_button" class="btn btn-primary" data-i18n="control_genmap">сгенерировать карту</button>
             <button id="download_maptxt_button" class="btn btn-primary" data-i18n="control_download_maptxt">скачать
                 map.txt</button>
-            <button id="download_topic_button" class="btn btn-primary" data-i18n="control_download_png" disabled>скачать
-                как .png</button>
-            <button id="saveSVG" class="btn btn-primary" data-i18n="control_download_svg">скачать как .svg</button>
+            <span class="d-inline-block" tabindex="0" data-bs-toggle="tooltip" data-bs-placement="top"
+                data-bs-title="Эта кнопка доступна только при выборе предпросмотра .png">
+                <button id="download_topic_button" class="btn btn-primary" data-i18n="control_download_png" disabled>
+                    скачать как .png
+                </button>
+            </span>
+            <span class="d-inline-  block" tabindex="0" data-bs-toggle="tooltip" data-bs-placement="top"
+                data-bs-title="Эта кнопка доступна только при выборе предпросмотра .svg">
+                <button id="saveSVG" class="btn btn-primary" data-i18n="control_download_svg">
+                    скачать как .svg
+                </button>
+            </span>
         </div>
 
         <div class="m-2 row">

@@ -1,6 +1,6 @@
 import 'bootstrap/dist/css/bootstrap.min.css';
 import 'bootstrap-icons/font/bootstrap-icons.min.css';
-import 'bootstrap/dist/js/bootstrap.bundle.min.js';
+import * as bootstrap from 'bootstrap';
 
 import './dark_mode_changer.js'
 import { aruco_gen_str } from './genmap.js';
@@ -84,7 +84,7 @@ document.getElementById('saveSVG').addEventListener('click', async () => {
     URL.revokeObjectURL(url);
 });
 
-document.getElementById("preview_group").addEventListener('change', () => {
+function update_preview_buttons(){
     let is_preview_png = document.getElementById('preview_png_btn').checked
     let is_preview_svg = document.getElementById('preview_svg_btn').checked
     let preview_png = document.getElementById('image_topic')
@@ -92,11 +92,19 @@ document.getElementById("preview_group").addEventListener('change', () => {
     let download_png_btn = document.getElementById('download_topic_button')
     let download_svg_btn = document.getElementById('saveSVG')
 
+    let pngWrapper = download_png_btn.parentElement
+    let svgWrapper = download_svg_btn.parentElement
+    let pngTooltip = bootstrap.Tooltip.getInstance(pngWrapper)
+    let svgTooltip = bootstrap.Tooltip.getInstance(svgWrapper)
+
     if (is_preview_png) {
         preview_png.style.display = 'block'
         download_png_btn.disabled = false
         preview_svg.style.display = 'none'
         download_svg_btn.disabled = true
+
+        pngTooltip?.disable()
+        svgTooltip?.enable()
     }
 
     if (is_preview_svg) {
@@ -104,10 +112,13 @@ document.getElementById("preview_group").addEventListener('change', () => {
         download_png_btn.disabled = true
         preview_svg.style.display = 'block'
         download_svg_btn.disabled = false
+
+        pngTooltip?.enable()
+        svgTooltip?.disable()
     }
 
     update_aruco_preview()
-})
+}
 
 function update_aruco_image() {
     let map = document.getElementById('maptxt_preview').value
@@ -162,6 +173,8 @@ function update_aruco_preview() {
 
 document.getElementById('maptxt_preview').addEventListener('input', update_aruco_preview)
 
+document.getElementById("preview_group").addEventListener('change', update_preview_buttons)
+
 document.getElementById('topic_width').addEventListener('change', update_aruco_preview)
 document.getElementById('topic_height').addEventListener('change', update_aruco_preview)
 document.getElementById('topic_margin').addEventListener('change', update_aruco_preview)
@@ -172,3 +185,8 @@ document.getElementById('svg_margin').addEventListener('change', update_aruco_pr
 document.getElementById('svg_drawIDs').addEventListener('change', update_aruco_preview)
 
 initI18n()
+
+const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
+const tooltipList = [...tooltipTriggerList].map(el => new bootstrap.Tooltip(el))
+
+update_preview_buttons()
