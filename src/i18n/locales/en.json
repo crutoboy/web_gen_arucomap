@@ -25,5 +25,7 @@
     "control_genmap": "Generate Map",
     "control_download_maptxt": "Download map.txt",
     "control_download_png": "Download as .png",
-    "control_download_svg": "Download as .svg"
+    "control_download_svg": "Download as .svg",
+    "tooltip_download_png": "This button is available only when the .png preview is selected",
+    "tooltip_download_svg": "This button is available only when the .svg preview is selected"
 }

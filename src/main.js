@@ -184,9 +184,9 @@ document.getElementById('svg_pxpm').addEventListener('change', update_aruco_prev
 document.getElementById('svg_margin').addEventListener('change', update_aruco_preview)
 document.getElementById('svg_drawIDs').addEventListener('change', update_aruco_preview)
 
-initI18n()
-
-const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
-const tooltipList = [...tooltipTriggerList].map(el => new bootstrap.Tooltip(el))
-
-update_preview_buttons()
+initI18n().then(() => {
+    document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach((el) => {
+        new bootstrap.Tooltip(el)
+    })
+    update_preview_buttons()
+})
