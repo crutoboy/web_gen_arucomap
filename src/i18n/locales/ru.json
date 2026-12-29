@@ -25,5 +25,7 @@
     "control_genmap": "сгенерировать карту",
     "control_download_maptxt": "скачать map.txt",
     "control_download_png": "скачать как .png",
-    "control_download_svg": "скачать как .svg"
+    "control_download_svg": "скачать как .svg",
+    "tooltip_download_png": "Эта кнопка доступна только при выборе предпросмотра .png",
+    "tooltip_download_svg": "Эта кнопка доступна только при выборе предпросмотра .svg"
 }

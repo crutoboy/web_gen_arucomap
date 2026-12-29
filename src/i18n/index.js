@@ -1,3 +1,5 @@
+import { Tooltip } from 'bootstrap';
+
 const localeLoaders = {
     ru: () => import('./locales/ru.json'),
     en: () => import('./locales/en.json'),
@@ -75,6 +77,21 @@ export function applyTranslations() {
 
     document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
         el.placeholder = t(el.dataset.i18nPlaceholder);
+    });
+
+    // Bootstrap читает data-bs-title один раз при создании tooltip.
+    document.querySelectorAll('[data-i18n-tooltip]').forEach((el) => {
+        const key = el.dataset.i18nTooltip;
+        if (!key) return;
+
+        const text = t(key);
+        el.setAttribute('data-bs-title', text);
+
+        const tooltip = Tooltip.getInstance(el);
+        if (!tooltip) return;
+
+        tooltip._config.title = text;
+        tooltip.setContent({ '.tooltip-inner': text });
     });
 
     const pageTitle = t('page_title');
